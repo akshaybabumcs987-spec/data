@@ -1,0 +1,57 @@
+DATA STRUCTURES LAB - GCC, GDB AND GPROF QUICK GUIDE
+
+1) GCC options
+---------------
+Compile:
+    gcc program.c -o program
+
+Useful options:
+    -o name       Choose output executable name.
+    -c            Compile only; create an object file.
+    -DNAME=value  Define a preprocessor macro.
+    -Ipath        Add an include-file search directory.
+    -Lpath        Add a library search directory.
+    -lname        Link with a library.
+    -g            Include debugging information.
+    -O            Enable basic optimization.
+    -save-temps   Keep intermediate compilation files.
+    -pg           Instrument program for gprof profiling.
+
+Example:
+    gcc -Wall -Wextra -g program.c -o program
+    ./program
+
+For profiling:
+    gcc -pg program.c -o program
+    ./program
+    gprof ./program gmon.out
+
+2) GDB basic commands
+---------------------
+Compile with debugging information:
+    gcc -g program.c -o program
+
+Start debugger:
+    gdb ./program
+
+Commands:
+    break main       Set a breakpoint at main.
+    break 20         Set a breakpoint at line 20.
+    run              Start the program.
+    next             Execute the next source line (do not enter a function).
+    step             Execute the next line and enter a function.
+    print variable   Display a variable's value.
+    display variable Display it after each stop.
+    continue         Continue running.
+    help             Show help.
+    quit             Exit GDB.
+
+3) GPROF profiling
+------------------
+Compile with -pg, run the program to create gmon.out, then run:
+    gprof ./program gmon.out
+
+The report gives information about time spent in functions and
+how often functions call one another.
+
+Note: These are command-line examples for a Linux environment.
